@@ -3894,7 +3894,7 @@
                     </svg>
                     <h3 id="confident-heading">快速检查</h3>
                     <span class="group-count">${confidentPages.length} 张</span>
-                    <span class="group-hint">浏览批改结果，确认后保存</span>
+                    <span class="group-hint">AI判断较有把握，可简单检查后确认。</span>
                   </div>
                   <div class="photo-grid">
                     ${confidentPages.map(photoItem).join("")}
@@ -3912,12 +3912,14 @@
         const required = page.group === "required";
         const type = page.processing ? "processing" : required ? "required" : "quick";
         const failed = page.processing && page.gradingError;
-        const status = failed ? "批改出错" : page.processing ? "批改中" : required ? "待复核" : "待确认";
+        const status = failed ? "批改出错" : page.processing ? "批改中" : required ? "待复核" : "快速检查";
         const caption = failed
           ? '<span class="photo-status danger">批改出错</span>'
           : page.processing
             ? '<span class="photo-status brand"><span class="photo-status-text">批改中</span></span>'
-            : `${page.subject} <span class="photo-status ${required ? "warning" : "success"}">${status}</span>`;
+            : required
+              ? `${page.subject} <span class="photo-status warning">待复核</span>`
+              : page.subject;
         const content = `
           <span class="photo-frame">
             <img src="${page.image}" alt="">
