@@ -1,0 +1,9 @@
+{
+  "name": "作业确认",
+  "short_name": "作业确认",
+  "start_url": "./?view=task",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF"
+}
